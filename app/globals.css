@@ -1,26 +1,454 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --maroon: #6B0F1A;
+    --maroon-light: #8B1A2A;
+    --maroon-dark: #4A0A12;
+    --gold: #C9A84C;
+    --gold-light: #E2C06A;
+    --gold-dark: #A08030;
+    --cream: #F5E6C8;
+    --cream-light: #FDF8F0;
+    --cream-dark: #E8D4A8;
+    --dark: #1A0A0E;
+    --text-primary: #2C1810;
+    --text-secondary: #5C3D30;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Cormorant Garamond', 'Georgia', serif;
+    background-color: #FDF8F0;
+    color: #2C1810;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #C9A84C;
+    color: #1A0A0E;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F5E6C8;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #6B0F1A;
+    border-radius: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Ornamental divider */
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+    max-width: 200px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: #6B0F1A;
+    line-height: 1.2;
+  }
+
+  .section-subtitle {
+    font-family: 'Cormorant Garamond', 'Georgia', serif;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: #5C3D30;
+    font-style: italic;
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, #C9A84C, #E2C06A, #A08030);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .maroon-btn {
+    background: linear-gradient(135deg, #6B0F1A, #8B1A2A);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(107, 15, 26, 0.3);
+  }
+
+  .maroon-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(107, 15, 26, 0.4);
+    background: linear-gradient(135deg, #8B1A2A, #A02030);
+  }
+
+  .gold-btn {
+    background: linear-gradient(135deg, #C9A84C, #E2C06A);
+    color: #1A0A0E;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(201, 168, 76, 0.4);
+  }
+
+  .gold-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201, 168, 76, 0.5);
+    background: linear-gradient(135deg, #E2C06A, #C9A84C);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(107, 15, 26, 0.08);
+  }
+
+  /* Henna pattern border */
+  .henna-border {
+    position: relative;
+    border: 2px solid rgba(201, 168, 76, 0.4);
+    border-radius: 20px;
+  }
+
+  .henna-border::before {
+    content: '❋';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #FDF8F0;
+    color: #C9A84C;
+    font-size: 1.2rem;
+    padding: 0 8px;
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.4); }
+    50% { box-shadow: 0 0 0 15px rgba(201, 168, 76, 0); }
+  }
+
+  @keyframes rotate-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-fade-up { animation: fadeInUp 0.7s ease forwards; }
+  .animate-fade-left { animation: fadeInLeft 0.7s ease forwards; }
+  .animate-fade-right { animation: fadeInRight 0.7s ease forwards; }
+  .animate-float { animation: float 3s ease-in-out infinite; }
+  .animate-pulse-gold { animation: pulse-gold 2s infinite; }
+  .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+  .animate-gradient { 
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
+  }
+  .animate-scale-in { animation: scale-in 0.5s ease forwards; }
+  .animate-shimmer {
+    background: linear-gradient(90deg, #C9A84C 25%, #E2C06A 50%, #C9A84C 75%);
+    background-size: 200% auto;
+    animation: shimmer 2s linear infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(107, 15, 26, 0.15);
+  }
+}
+
+/* Henna mandala decorative elements */
+.mandala-bg {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border: 1px solid rgba(201, 168, 76, 0.1);
+  border-radius: 50%;
+}
+
+/* Hero background pattern */
+.hero-pattern {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(201, 168, 76, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(107, 15, 26, 0.08) 0%, transparent 50%);
+}
+
+/* Pricing card hover effects */
+.pricing-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pricing-card:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+.pricing-card.featured {
+  background: linear-gradient(145deg, #6B0F1A, #8B1A2A);
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 30px 60px rgba(107, 15, 26, 0.3);
+}
+
+.pricing-card.featured:hover {
+  transform: scale(1.05) translateY(-10px);
+}
+
+/* Gallery masonry */
+.masonry-grid {
+  columns: 3;
+  column-gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .masonry-grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .masonry-grid {
+    columns: 1;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.masonry-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 15px 40px rgba(107, 15, 26, 0.2);
+}
+
+/* Calendar custom styling */
+.react-calendar {
+  border: none !important;
+  background: transparent !important;
+  font-family: 'Cormorant Garamond', serif !important;
+  width: 100% !important;
+}
+
+.react-calendar__tile {
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.react-calendar__tile--active {
+  background: #6B0F1A !important;
+  color: white !important;
+}
+
+.react-calendar__tile:hover {
+  background: rgba(201, 168, 76, 0.2) !important;
+}
+
+.react-calendar__navigation button:hover {
+  background: rgba(201, 168, 76, 0.2) !important;
+  border-radius: 8px !important;
+}
+
+/* Testimonial card */
+.testimonial-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  font-size: 8rem;
+  color: rgba(201, 168, 76, 0.1);
+  font-family: 'Georgia', serif;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* WhatsApp floating button */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  animation: pulse-gold 2s infinite;
+}
+
+/* Navbar glassmorphism */
+.navbar-glass {
+  background: rgba(253, 248, 240, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+}
+
+/* Page loader */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: #1A0A0E;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Contact form focus styles */
+.form-input {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(201, 168, 76, 0.3);
+  border-radius: 10px;
+  padding: 14px 18px;
+  width: 100%;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: #2C1810;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: #C9A84C;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15);
+  background: white;
+}
+
+.form-input::placeholder {
+  color: #A08070;
+}
+
+/* Henna leaf decoration */
+.henna-leaf {
+  display: inline-block;
+  color: #C9A84C;
+  font-size: 1.2rem;
+  margin: 0 6px;
+}
+
+/* Stars rating */
+.stars {
+  color: #C9A84C;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+/* Section padding */
+.section-padding {
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 60px 0;
+  }
 }
